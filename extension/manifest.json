@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "OneClick AI Recorder",
+  "version": "0.1.0",
+  "description": "Records safe browser interaction metadata for OneClick AI.",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["http://127.0.0.1:8000/*", "http://localhost:8000/*", "http://*/*", "https://*/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "OneClick AI Recorder"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

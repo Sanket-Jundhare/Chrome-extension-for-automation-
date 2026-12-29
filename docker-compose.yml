@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16
+    container_name: oneclick-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: oneclick
+      POSTGRES_PASSWORD: oneclick_dev_password
+      POSTGRES_DB: oneclick
+    ports:
+      - "5432:5432"
+    volumes:
+      - oneclick_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U oneclick -d oneclick"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  oneclick_pgdata:
